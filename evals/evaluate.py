@@ -14,7 +14,8 @@ from azure.ai.evaluation import (
     IndirectAttackEvaluator)
 
 from azure.identity import DefaultAzureCredential
-
+# Load environment variables from .env file
+load_dotenv()
 def run_evaluation():
     """Demonstrate how to evaluate an AI agent using the Azure AI Project SDK"""
     current_dir = Path(__file__).parent

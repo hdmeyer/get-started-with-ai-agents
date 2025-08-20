@@ -204,6 +204,10 @@ async def get_result(
         logger.info(f"get_result invoked for thread_id={thread_id} and agent_id={agent_id}")
         try:
             agent_client = ai_project.agents
+            # NOTE FOR DEMO:
+            # Azure service starts an agent run orchestrating:
+            # tool eligibility, retrieval, prompts, model inference, streaming tokens.
+            # The app handles the receiving of events in MyEventHandler
             async with await agent_client.runs.stream(
                 thread_id=thread_id, 
                 agent_id=agent_id,
